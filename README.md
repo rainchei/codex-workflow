@@ -8,6 +8,18 @@ Use one approved, independently testable change per goal. Keep the human respons
 2. Give Codex this guide as a reference or copy only the relevant working agreements into the project's existing instructions. Add project-specific build, test, review and permission rules there. Keep paths repository-relative. No runtime, plugin copies or global configuration changes are required by this guide.
 3. Pick a small change with observable behavior. Agree on permitted files, verification and approval boundaries. Use the three phases below. The [pilot record](docs/pilot.md) shows an example and the limits of the evidence.
 
+## Engineering principles
+
+- Start from the required user-visible behavior. Every technical requirement should have a concrete justification.
+- Prefer native platform capabilities, standard libraries, official examples and established patterns. When these are insufficient, evaluate well-maintained, widely adopted third-party libraries, plugins and addons before implementing custom solutions.
+- Evaluate external dependencies for compatibility, maintenance, licensing, reliability and integration cost. Prefer solutions that reduce total complexity and long-term maintenance.
+- Investigate alternatives only as far as necessary to make a justified decision. Prefer a small working experiment when documentation alone cannot resolve uncertainty.
+- Choose the simplest maintainable solution that satisfies the approved requirements. Do not introduce speculative abstractions, extensibility or infrastructure.
+- Keep testing, verification and independent review proportionate to the complexity and consequences of the change.
+- Distinguish defects against approved requirements from hypothetical scenarios and improvement opportunities. Do not automatically expand scope to address the latter.
+- When repeated remediation reveals growing complexity or uncertain convergence, stop and reconsider the requirements and architecture before continuing.
+- Prefer small, usable increments that allow early human feedback.
+
 ## 1. Interactive design and planning
 
 Start in ordinary chat. Use Superpowers `brainstorming` to resolve consequential choices and approve the design, then `writing-plans` to prepare the execution sequence. Prefer existing authoritative project documents. Otherwise use the Superpowers conventions below.
@@ -28,7 +40,7 @@ Start the native goal **after approval**. Replace the placeholders in this examp
 1. Check that `/goal` shows the intended active objective. Confirm the worktree and baseline. Preserve unrelated edits. Use Superpowers `executing-plans` (Native) for sequential work. Apply project permissions even where a skill suggests committing.
 2. Work in small increments. For testable behavior, observe a meaningful failing test, implement the smallest fix, then rerun and refactor. Use `systematic-debugging` for unexpected failures. Check runtime behavior when static checks cannot establish correctness.
 3. Keep progress, evidence, deviations and the next step in the existing plan or execution ledger. For recovery, reconcile that record with the actual files, Git state and current tests before continuing.
-4. Use `requesting-code-review` for a fresh, read-only reviewer. Include the approved artifact paths, scope, changed and untracked files, and verification commands. Ask the reviewer to check original sources and report what they independently ran. The writer evaluates findings, fixes confirmed issues and repeats affected checks. Re-review material changes.
+4. Use `requesting-code-review` for a fresh, read-only reviewer. Include the approved artifact paths, scope, changed and untracked files, and verification commands. Ask the reviewer to check original sources and report what they independently ran. The writer evaluates findings, fixes confirmed issues and repeats affected checks. Re-review material changes. Classify findings against the approved requirements, supported execution contract and actual consequences. Distinguish correctness defects from improvement opportunities and proposed scope expansions; do not treat every hypothetical failure scenario as a blocking defect.
 5. Apply `verification-before-completion`. Map each criterion to fresh evidence, run the relevant suite, inspect logs and report remaining limitations. Mark the goal complete only when its stated engineering outcome is verified.
 
 ### Goal and session recovery
